@@ -43,14 +43,18 @@ class FurniturePlacementTest {
             expectedCount = 0,
         )
 
-        FloorComponent.assertThatItemNotPresent()
+        // step: 1. Clicking a catalog sofa adds it to the project
+        FloorComponent.assertAnyItemNotPresent()
         CatalogSearchResults.apply {
             search(SEARCH_QUERY)
             addItemToProject(itemIndex = 0)
         }
 
+        // step: 2. Added sofa is visible in 3D mode
         FloatButtons.selectViewMode(EditorViewMode.MODE_3D)
-        FloorComponent.assertItemPresent()
+        FloorComponent.assertAnyItemPresent()
+
+        // step: 3. Project API returns JSON containing the sofa after 10 seconds
         ProjectApiAssertions.assertNonRoomItemsCount(
             projectHash = projectHash,
             expectedCount = 1,
